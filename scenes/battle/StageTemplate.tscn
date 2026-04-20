@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/StageTemplatePreview.gd" id="1_preview"]
+[ext_resource type="Script" path="res://scripts/battle/BattleManager.gd" id="2_manager"]
+[ext_resource type="Resource" path="res://data/configs/battle_config.tres" id="3_config"]
+[ext_resource type="Resource" path="res://data/stages/stage_1_1.tres" id="4_stage"]
+
+[node name="StageTemplate" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="BattleBackground" type="TextureRect" parent="Environment"]
+z_index = -10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="EnemyPreviewAnchors" type="Node2D" parent="Actors"]
+
+[node name="EnemyAnchor0" type="Marker2D" parent="Actors/EnemyPreviewAnchors"]
+position = Vector2(176, 184)
+
+[node name="EnemyAnchor1" type="Marker2D" parent="Actors/EnemyPreviewAnchors"]
+position = Vector2(106, 208)
+
+[node name="EnemyAnchor2" type="Marker2D" parent="Actors/EnemyPreviewAnchors"]
+position = Vector2(246, 208)
+
+[node name="PreviewMonsters" type="Node2D" parent="Actors"]
+
+[node name="VFX" type="Node2D" parent="."]
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Logic" type="Node" parent="."]
+script = ExtResource("2_manager")
+stage_data = ExtResource("4_stage")
+battle_config = ExtResource("3_config")
+
+[node name="StageTemplatePreview" type="Node" parent="Logic"]
+script = ExtResource("1_preview")
+stage_data = ExtResource("4_stage")
+background_target_path = NodePath("../../Environment/BattleBackground")
+enemy_anchor_root_path = NodePath("../../Actors/EnemyPreviewAnchors")
+preview_root_path = NodePath("../../Actors/PreviewMonsters")

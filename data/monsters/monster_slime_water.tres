@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MonsterResource" load_steps=2 format=3 uid="uid://ce0jpxw8s2qdk"]
+
+[ext_resource type="Script" uid="uid://bjtywg5m5slus" path="res://resources/MonsterResource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+monster_id = "monster_slime_water"
+display_name = "潮汐史萊姆"
+attribute = "water"
+base_stats = {
+"atk": 58,
+"crit_damage": 1.5,
+"crit_rate": 0.05,
+"def": 12,
+"hp": 840,
+"speed": 92
+}
+skills = Array[Dictionary]([{
+"coefficient": 1.0,
+"name": "潮濕拍擊",
+"skill_id": "monster_water_basic",
+"tags": []
+}, {
+"coefficient": 0.65,
+"cooldown_sec": 11.0,
+"damage_multiplier": 0.65,
+"initial_cooldown_sec": 2.5,
+"name": "潮汐落點",
+"skill_id": "monster_water_ultimate_cell",
+"tags": ["ultimate"],
+"targeting": "grid_cell",
+"windup_sec": 1.2
+}])
+sprite_frames_path = ""
+is_boss = false
+boss_flags = {
+"has_cut_in": true,
+"has_special_windup": true,
+"interruptible_by_cc_ultimate": true
+}

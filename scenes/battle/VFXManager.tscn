@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://biidq1kt8msj1"]
+
+[ext_resource type="Script" uid="uid://d1w2yqh7m48k2" path="res://scripts/battle/FeedbackManager.gd" id="1_feedback"]
+[ext_resource type="Script" uid="uid://dyofrvdna15lh" path="res://scripts/battle/HitFeedbackManager.gd" id="2_hit"]
+[ext_resource type="Script" uid="uid://bk1dp5npnpofs" path="res://scripts/battle/skill_fx/BattleSkillFxPlayer.gd" id="3_skill_fx"]
+[ext_resource type="Resource" path="res://data/configs/battle_config.tres" id="4_config"]
+[ext_resource type="FontFile" uid="uid://de4gw6p2lunjg" path="res://assets/ui/PixelFont.ttf" id="5_font"]
+
+[node name="VFXManager" type="Node"]
+
+[node name="FeedbackManager" type="Node" parent="."]
+script = ExtResource("1_feedback")
+battle_config = ExtResource("4_config")
+loot_target_path = NodePath("../../BattleHUD/TopBar/BackpackTarget")
+
+[node name="DamageFloatLayer" type="CanvasLayer" parent="."]
+layer = 80
+
+[node name="DamagePreview200" type="Label" parent="DamageFloatLayer"]
+anchors_preset = -1
+anchor_right = 0.0472222
+anchor_bottom = 0.0234375
+offset_left = 170.0
+offset_top = 210.0
+offset_right = 230.0
+offset_bottom = 234.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 28
+text = "200"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BattleSkillFxPlayer" type="Node" parent="."]
+script = ExtResource("3_skill_fx")
+battlefield_root_path = NodePath("../../BattlefieldRoot")
+
+[node name="HitFeedbackManager" type="Node" parent="."]
+script = ExtResource("2_hit")
+shake_target_path = NodePath("../../BattlefieldRoot")
+damage_float_layer_path = NodePath("../DamageFloatLayer")

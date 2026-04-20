@@ -1,0 +1,4 @@
+Type Strict Scan Report
+Total files: 42
+Total findings: 0
+

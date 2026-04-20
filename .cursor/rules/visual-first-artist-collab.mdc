@@ -1,0 +1,11 @@
+---
+description: 可視化優先、與主美協作；NPC 對話錨點預設用完整場景立繪而非空 Marker
+alwaysApply: true
+---
+
+# 可視化與主美協作（怪物之路）
+
+- **憲法級規範**：`ARCHITECTURE.md` → **「場景可視化與直覺編輯契約（憲法級）」**整章；開頭有 **「主美／Cursor 協作索引」**。
+- **NPC 與全螢幕對話同框**：`ARCHITECTURE.md` **§E-6**（root `CanvasLayer` 118 + Presenter）、**§E-6.1**（場景內可保留完整 `NpcActor2D` / `AnimatedSprite2D` + `NpcResource` 供編輯器預覽；執行時 Presenter 依錨點 `global_*` 複製顯示）。
+- **預設做法**：有美術／站位／紙娃娃需求時，**優先在 `.tscn` 放可見節點與 Resource**，`@export` 可調參數；**不要**預設改成只剩空 `Marker2D`，除非使用者或 `ARCHITECTURE.md` **明文**要求。
+- **SubViewport vs root**：跨殼對齊見 `docs/SUBVIEWPORT_ROOT_CANVAS_CONTRACT.md`。

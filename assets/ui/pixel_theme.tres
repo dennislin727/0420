@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://bpixelfontthm"]
+
+[ext_resource type="FontFile" uid="uid://de4gw6p2lunjg" path="res://assets/ui/PixelFont.ttf" id="1_pixelfont"]
+
+[resource]
+default_font = ExtResource("1_pixelfont")
+default_font_size = 14
